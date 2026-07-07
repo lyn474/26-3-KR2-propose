@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KR2 해외 이벤트 확장 제안</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+  :root{
+    --ink:#1a2332; --paper:#f4f6f9; --card:#ffffff; --line:#e2e7ef; --muted:#6b7688;
+    --navy:#1f3a5f; --navy-bg:#eaf0f7;
+    --accent:#c8873f; --accent-bg:#f8f0e3;
+    --jp:#d64f5c; --th:#2e7d6b; --us:#3060a8; --cn:#c8873f; --tw:#7a5bb0;
+    --surg:#c0504d; --proc:#3a7563;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .page{max-width:1000px;margin:0 auto;padding:40px 36px 56px;background:var(--card)}
+  @media print{body{background:#fff}.page{padding:24px}}
+
+  header{position:relative;border-bottom:3px solid var(--navy);padding-bottom:22px;margin-bottom:26px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}
+  h1{font-size:31px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1.25}
+  h1 b{color:var(--navy)}
+  .lead{margin-top:12px;font-size:15px;color:var(--muted);max-width:660px}
+  .stamp{position:absolute;top:-4px;right:0;width:96px;height:96px;border:3px double var(--accent);border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);color:var(--accent);text-align:center}
+  .stamp .s1{font-size:11px;font-weight:800;letter-spacing:.05em}
+  .stamp .s2{font-size:22px;font-weight:900;line-height:1}
+  .stamp .s3{font-size:9px;font-weight:700;margin-top:2px}
+  @media(max-width:640px){.stamp{position:static;margin:14px auto 0;transform:rotate(-6deg)}}
+
+  .deadline{display:flex;align-items:center;gap:14px;background:#fbe9e7;border:1.5px solid #e8837a;border-left:5px solid var(--jp);border-radius:10px;padding:13px 18px;margin-bottom:26px}
+  .dl-tag{background:var(--jp);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:20px;white-space:nowrap;flex:0 0 auto}
+  .dl-txt{font-size:13.5px;color:#8a2b26;line-height:1.5}
+  .dl-txt b{color:var(--jp)}
+  @media(max-width:640px){.deadline{flex-direction:column;align-items:flex-start;gap:8px}}
+
+  .why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:30px}
+  @media(max-width:720px){.why{grid-template-columns:1fr}}
+  .why-card{background:var(--navy-bg);border-radius:12px;padding:18px;border:1px solid var(--line)}
+  .why-card .num{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.1em}
+  .why-card h3{font-size:16px;font-weight:800;margin:8px 0 6px}
+  .why-card p{font-size:13px;color:var(--muted);line-height:1.55}
+  .why-card.hl{background:var(--accent-bg);border-color:#e6d3ad}
+  .why-card.hl .num,.why-card.hl h3{color:var(--accent)}
+  .free-badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;margin:6px 0 8px}
+  .why-card.hl ul{list-style:none;margin-top:4px}
+  .why-card.hl li{font-size:12.5px;color:var(--ink);line-height:1.5;padding-left:14px;position:relative;margin-bottom:5px}
+  .why-card.hl li:before{content:"•";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+  .section-label{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+  .section-sub{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .legend{display:flex;gap:16px;margin-bottom:16px;font-size:12px;font-weight:700}
+  .legend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .legend .ls{background:var(--surg)} .legend .lp{background:var(--proc)}
+
+  .countries{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.countries{grid-template-columns:1fr}}
+  .cc{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cc-head{display:flex;align-items:center;gap:10px;padding:11px 16px;color:#fff;font-weight:800}
+  .cc-head .flag{font-size:20px}
+  .cc-head .cnt{margin-left:auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.25);padding:2px 10px;border-radius:20px}
+  .cc.jp .cc-head{background:var(--jp)} .cc.th .cc-head{background:var(--th)}
+  .cc.us .cc-head{background:var(--us)} .cc.cn .cc-head{background:var(--cn)} .cc.tw .cc-head{background:var(--tw)}
+  .cc-body{padding:12px 16px 14px}
+  .trow{margin-bottom:10px}
+  .trow:last-child{margin-bottom:0}
+  .trow-label{font-size:11px;font-weight:800;letter-spacing:.05em;margin-bottom:6px;display:inline-block;padding:2px 8px;border-radius:5px;color:#fff}
+  .trow-label.s{background:var(--surg)} .trow-label.p{background:var(--proc)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tg{font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;background:var(--paper);border:1px solid var(--line)}
+
+  .cta{margin-top:30px;background:var(--navy);color:#fff;border-radius:14px;padding:24px 26px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .cta .txt{flex:1 1 300px}
+  .cta h2{font-size:19px;font-weight:800;margin-bottom:6px}
+  .cta p{font-size:13.5px;color:#c5d0e0;line-height:1.6}
+  .cta .apply-line{font-size:14px;color:#fff;font-weight:700;margin-top:10px}
+  .cta-deadline{display:inline-block;background:rgba(214,79,92,.2);border:1px solid #d64f5c;color:#ffd7d3;font-size:13px;font-weight:800;padding:6px 14px;border-radius:8px;margin-top:12px}
+  .cta a{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:15px;padding:14px 26px;border-radius:10px;text-decoration:none;white-space:nowrap}
+  .cta a:hover{background:#b5762f}
+  .cta .linktext{font-size:11px;color:#8ea3bf;margin-top:8px;word-break:break-all}
+
+  .foot{margin-top:22px;font-size:11.5px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="stamp"><div class="s1">KR2</div><div class="s2">해외</div><div class="s3">5개국 타깃</div></div>
+    <div class="eyebrow">강남언니 · 해외 이벤트 확장 제안</div>
+    <h1>지금 <b>수요는 많은데 공급이 부족한</b><br>해외 인기 시술·수술, 이벤트로 선점하세요</h1>
+    <p class="lead">아래 태그는 일본·태국·미국·중국·대만에서 <b>검색·문의 수요 대비 등록된 이벤트가 부족한</b> 시술·수술입니다. 지금 이벤트를 등록하면 경쟁이 적은 상태에서 해외 고객을 먼저 확보할 수 있습니다.</p>
+  </header>
+
+  <div class="deadline">
+    <span class="dl-tag">🔥 선착순 마감</span>
+    <span class="dl-txt"><b>1차 신청은 7월까지만</b> 접수합니다. 무료 제작은 선착순으로 조기 마감될 수 있으니 <b>지금 바로 신청</b>해 주세요.</span>
+  </div>
+
+  <div class="why">
+    <div class="why-card">
+      <div class="num">01 · 왜 지금</div>
+      <h3>수요 &gt; 공급</h3>
+      <p>해당 태그는 해외 고객 수요는 높은데 등록 이벤트가 적습니다. 지금이 노출을 선점하기 가장 좋은 시점입니다.</p>
+    </div>
+    <div class="why-card hl">
+      <div class="num">02 · 혜택</div>
+      <h3>복붙 이벤트 제작 지원</h3>
+      <span class="free-badge">병원당 최대 10개 무료</span>
+      <ul>
+        <li>병원당 최대 10개까지 복붙 이벤트 제작을 지원합니다.</li>
+        <li>기존 한국 이벤트를 그대로 옮기는 복붙 방식입니다. (모델·페이지 별도 변경은 불가)</li>
+      </ul>
+    </div>
+    <div class="why-card">
+      <div class="num">03 · 방법</div>
+      <h3>신청만 하면 끝</h3>
+      <p>아래 제작 폼으로 신청해 주시면, 담당 AM이 해외 이벤트 제작을 진행합니다.</p>
+    </div>
+  </div>
+
+  <div class="section-label">국가별 확장 추천 태그</div>
+  <div class="section-sub">각 국가에서 지금 등록을 권장하는 시술·수술 태그입니다.</div>
+  <div class="legend">
+    <span><i class="ls"></i>수술</span>
+    <span><i class="lp"></i>시술</span>
+  </div>
+
+  <div class="countries">
+    <div class="cc jp">
+      <div class="cc-head"><span class="flag">🇯🇵</span>일본<span class="cnt">18개</span></div>
+      <div class="cc-body">
+        <div class="trow"><span class="trow-label s">수술 4</span><div class="tags"><span class="tg">얼굴지방흡입</span><span class="tg">바디지방흡입</span><span class="tg">쌍꺼풀(자연유착)</span><span class="tg">앞트임</span></div></div>
+        <div class="trow"><span class="trow-label p">시술 14</span><div class="tags"><span class="tg">얼굴보톡스</span><span class="tg">주름보톡스</span><span class="tg">바디보톡스</span><span class="tg">온다리프팅</span><span class="tg">리쥬란힐러</span><span class="tg">눈썹반영구</span><span class="tg">포텐자</span><span class="tg">큐스위치엔디야그레이저</span><span class="tg">피코스팟</span><span class="tg">점제거시술</span><span class="tg">스킨보톡스</span><span class="tg">치아미백</span><span class="tg">물광주사</span><span class="tg">소프웨이브</span></div></div>
+      </div>
+    </div>
+
+    <div class="cc th">
+      <div class="cc-head"><span class="flag">🇹🇭</span>태국<span class="cnt">15개</span></div>
+      <div class="cc-body">
+        <div class="trow"><span class="trow-label s">수술 6</span><div class="tags"><span class="tg">코재수술</span><span class="tg">안면거상술</span><span class="tg">얼굴지방이식</span><span class="tg">눈밑지방재배치</span><span class="tg">이중턱지방흡입</span><span class="tg">이마거상술(엔도타인)</span></div></div>
+        <div class="trow"><span class="trow-label p">시술 9</span><div class="tags"><span class="tg">올리지오리프팅</span><span class="tg">울쎄라피프라임</span><span class="tg">쥬베룩</span><span class="tg">슈링크유니버스</span><span class="tg">쥬브젠</span><span class="tg">눈밑필러</span><span class="tg">잔주름보톡스</span><span class="tg">백옥주사</span><span class="tg">볼스컬트라</span></div></div>
+      </div>
+    </div>
+
+    <div class="cc us">
+      <div class="cc-head"><span class="flag">🇺🇸</span>미국<span class="cnt">15개</span></div>
+      <div class="cc-body">
+        <div class="trow"><span class="trow-label s">수술 4</span><div class="tags"><span class="tg">콧날개수술</span><span class="tg">가슴(지방이식)</span><span class="tg">목주름거상술</span><span class="tg">전신지방흡입</span></div></div>
+        <div class="trow"><span class="trow-label p">시술 11</span><div class="tags"><span class="tg">세르프리프팅</span><span class="tg">치아미백</span><span class="tg">리팟레이저</span><span class="tg">겨드랑이미백</span><span class="tg">두피케어</span><span class="tg">큐어젯</span><span class="tg">프락셀레이저</span><span class="tg">소프웨이브</span><span class="tg">브라질리언제모</span><span class="tg">젠틀맥스프로</span><span class="tg">미라드라이</span></div></div>
+      </div>
+    </div>
+
+    <div class="cc cn">
+      <div class="cc-head"><span class="flag">🇨🇳</span>중국<span class="cnt">15개</span></div>
+      <div class="cc-body">
+        <div class="trow"><span class="trow-label s">수술 6</span><div class="tags"><span class="tg">팔지방흡입</span><span class="tg">헤어라인모발이식</span><span class="tg">눈밑지방재배치</span><span class="tg">양악수술</span><span class="tg">쌍꺼풀(절개)</span><span class="tg">광대축소(전체)</span></div></div>
+        <div class="trow"><span class="trow-label p">시술 9</span><div class="tags"><span class="tg">올타이트리프팅</span><span class="tg">IPL</span><span class="tg">코필러</span><span class="tg">흉터제거레이저</span><span class="tg">헤어라인반영구</span><span class="tg">큐어젯</span><span class="tg">피코토닝</span><span class="tg">애교필러</span><span class="tg">피코슈어</span></div></div>
+      </div>
+    </div>
+
+    <div class="cc tw">
+      <div class="cc-head"><span class="flag">🇹🇼</span>대만<span class="cnt">15개</span></div>
+      <div class="cc-body">
+        <div class="trow"><span class="trow-label s">수술 4</span><div class="tags"><span class="tg">허벅지지방흡입</span><span class="tg">복부지방흡입</span><span class="tg">팔지방흡입</span><span class="tg">눈재수술</span></div></div>
+        <div class="trow"><span class="trow-label p">시술 11</span><div class="tags"><span class="tg">쥬브젠</span><span class="tg">리니어지</span><span class="tg">피코슈어</span><span class="tg">온다리프팅</span><span class="tg">큐어젯</span><span class="tg">소프웨이브</span><span class="tg">아쿠아필링</span><span class="tg">물광주사</span><span class="tg">올리지오리프팅</span><span class="tg">텐써마</span><span class="tg">프로필로</span></div></div>
+      </div>
+    </div>
+
+    <div class="cc" style="border-style:dashed;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:20px">
+      여러 국가에 공통으로 들어간 태그일수록<br>확장 효과가 큽니다<br>(예: <b style="color:var(--accent)">큐어젯</b> · 미국·중국·대만)
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="txt">
+      <h2>해외 이벤트 제작, 지금 신청하세요</h2>
+      <p>국가별 타깃 태그에 해당하는 <b>한국 이벤트가 있으면 병원당 최대 10개까지 복붙 이벤트로 무료 제작</b>해 드립니다.</p>
+      <div class="cta-deadline">⏰ 1차 신청 마감 <b>7월</b> · 선착순 조기 마감 가능</div>
+      <div class="apply-line">👉 아래 폼으로 신청해 주세요.</div>
+      <div class="linktext">https://forms.fillout.com/t/b9LxmBmTvBus?id=</div>
+    </div>
+    <a href="https://forms.fillout.com/t/b9LxmBmTvBus?id=" target="_blank" rel="noopener">해외 이벤트 제작 신청 →</a>
+  </div>
+
+  <div class="foot">강남언니 (Gangnam Unni) · 해외 사업팀 · KR2 시즌 타깃 기준 · 태그는 시즌별로 업데이트됩니다.</div>
+</div>
+</body>
+</html>
